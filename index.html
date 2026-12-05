@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Economic 3 · Currency &amp; Financial Toolkit</title>
+  <meta name="description" content="Real-time currency conversion, crypto tracking, multi-currency split bills, Indonesian import tax simulation and historical rate trends.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef3fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">E3</span>
+      <div>
+        <h1>Economic 3</h1>
+        <p class="tagline">Currency &amp; financial toolkit</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="net-status" class="pill" role="status">Checking connection…</span>
+      <button id="install-btn" class="btn btn-ghost" type="button" hidden>Install app</button>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">◐</button>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+
+    <!-- Real-time currency conversion -->
+    <section class="card span-2" id="converter" aria-labelledby="converter-title">
+      <div class="card-head">
+        <h2 id="converter-title">Currency converter</h2>
+        <span class="meta" id="rates-meta">Loading rates…</span>
+      </div>
+
+      <form id="convert-form" class="convert-grid" autocomplete="off">
+        <label class="field">
+          <span class="field-label">Amount</span>
+          <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="any" value="100">
+        </label>
+
+        <label class="field">
+          <span class="field-label">From <span class="flag-badge" id="from-flag" aria-hidden="true">🇺🇸</span></span>
+          <select id="from-currency" name="from"></select>
+        </label>
+
+        <button id="swap-btn" class="btn btn-swap" type="button" aria-label="Swap source and target currencies">⇄</button>
+
+        <label class="field">
+          <span class="field-label">To <span class="flag-badge" id="to-flag" aria-hidden="true">🇮🇩</span></span>
+          <select id="to-currency" name="to"></select>
+        </label>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <p class="result-label">Converted amount</p>
+        <p id="result-value" class="result-value">—</p>
+        <p id="result-rate" class="meta"></p>
+      </div>
+    </section>
+
+    <!-- Crypto tracker -->
+    <section class="card" id="crypto" aria-labelledby="crypto-title">
+      <div class="card-head">
+        <h2 id="crypto-title">Crypto tracker</h2>
+        <button id="crypto-refresh" class="btn btn-small" type="button">Refresh</button>
+      </div>
+      <p class="meta" id="crypto-meta">Loading prices…</p>
+      <ul id="crypto-list" class="coin-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Multi-currency split bill -->
+    <section class="card" id="split" aria-labelledby="split-title">
+      <div class="card-head">
+        <h2 id="split-title">Split bill</h2>
+        <button id="add-person" class="btn btn-small" type="button">+ Add person</button>
+      </div>
+
+      <div class="split-settings">
+        <label class="field">
+          <span class="field-label">Settle in</span>
+          <select id="split-base" aria-label="Base settlement currency"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Tip / service (%)</span>
+          <input id="tip" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0">
+        </label>
+      </div>
+
+      <div id="people" class="people" aria-label="People and amounts paid"></div>
+
+      <div class="summary" aria-live="polite">
+        <div class="stat-row"><span>Subtotal</span><strong id="split-subtotal">—</strong></div>
+        <div class="stat-row"><span>Tip</span><strong id="split-tip">—</strong></div>
+        <div class="stat-row total"><span>Total</span><strong id="split-total">—</strong></div>
+        <div class="stat-row"><span>Fair share each</span><strong id="split-share">—</strong></div>
+      </div>
+
+      <h3 class="sub-title">Settlements</h3>
+      <ul id="settlements" class="settle-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Indonesian import tax simulator -->
+    <section class="card" id="tax" aria-labelledby="tax-title">
+      <div class="card-head">
+        <h2 id="tax-title">Indonesian import tax simulator</h2>
+      </div>
+      <p class="meta">Simplified model: duty + excise, then PPN and PPh Pasal 22 on the dutiable value (DPP).</p>
+
+      <div class="tax-grid">
+        <label class="field">
+          <span class="field-label">CIF value</span>
+          <input id="tax-cif" type="number" inputmode="decimal" min="0" step="any" value="1000">
+        </label>
+        <label class="field">
+          <span class="field-label">CIF currency</span>
+          <select id="tax-currency"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Import duty (Bea Masuk %)</span>
+          <input id="tax-duty" type="number" inputmode="decimal" min="0" max="150" step="0.5" value="10">
+        </label>
+        <label class="field">
+          <span class="field-label">Excise, cukai (IDR)</span>
+          <input id="tax-excise" type="number" inputmode="decimal" min="0" step="any" value="0">
+        </label>
+        <label class="field">
+          <span class="field-label">PPN (VAT %)</span>
+          <input id="tax-ppn" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="11">
+        </label>
+        <label class="field">
+          <span class="field-label">PPh 22 import rate</span>
+          <select id="tax-pph">
+            <option value="2.5">2.5% (API importer)</option>
+            <option value="7.5">7.5% (non-API, with NPWP)</option>
+            <option value="10">10% (non-API, without NPWP)</option>
+            <option value="0">0% (exempt / other)</option>
+          </select>
+        </label>
+      </div>
+
+      <dl class="tax-results" id="tax-results" aria-live="polite"></dl>
+    </section>
+
+    <!-- Historical rate trend chart -->
+    <section class="card span-3" id="history" aria-labelledby="history-title">
+      <div class="card-head">
+        <h2 id="history-title">Historical rate trend</h2>
+        <div class="chart-controls">
+          <label class="field compact">
+            <span class="field-label">Base</span>
+            <select id="chart-from"></select>
+          </label>
+          <label class="field compact">
+            <span class="field-label">Quote</span>
+            <select id="chart-to"></select>
+          </label>
+          <label class="field compact">
+            <span class="field-label">Range</span>
+            <select id="chart-range">
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+              <option value="180">6 months</option>
+              <option value="365">1 year</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="meta" id="chart-meta">Loading history…</p>
+      <div class="chart-wrap">
+        <canvas id="rate-chart" role="img" aria-label="Historical exchange rate line chart"></canvas>
+      </div>
+      <div class="chart-stats" id="chart-stats"></div>
+    </section>
+
+    <!-- Catatan Keuangan & Export -->
+    <section id="note" class="tab-hidden">
+      <div class="note-card">
+        <h2>Catatan Keuangan</h2>
+        <form id="noteForm" class="note-form">
+          <input type="text" id="noteTitle" placeholder="Judul catatan (misal: Beli kopi)" required>
+          <input type="number" id="noteAmount" placeholder="Nominal Rp (opsional)" inputmode="numeric">
+          <textarea id="noteBody" rows="3" placeholder="Isi catatan singkat..."></textarea>
+          <button type="submit" class="note-submit-btn">Simpan Catatan</button>
+        </form>
+      </div>
+
+      <div class="note-card">
+        <div class="note-list__head">
+          <h3>Daftar Catatan</h3>
+          <span id="noteCount" class="note-count">0</span>
+        </div>
+
+        <ul id="noteList" class="note-list"></ul>
+        <p id="noteEmpty" class="note-empty">Belum ada catatan.</p>
+
+        <div class="note-export">
+          <button type="button" id="exportTxtBtn" class="note-export__btn" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export .TXT
+          </button>
+          <button type="button" id="exportJsonBtn" class="note-export__btn" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export .JSON
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Bottom Navigation (Mobile-First) ===== -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama">
+    <!-- Kiri -->
+    <div class="bottom-nav__side">
+      <button class="bnav-btn is-active" type="button" data-tab="converter" aria-current="page">
+        <span class="bnav-icon" aria-hidden="true">💱</span>
+        <span class="bnav-label">Converter</span>
+      </button>
+      <button class="bnav-btn" type="button" data-tab="history">
+        <span class="bnav-icon" aria-hidden="true">🕘</span>
+        <span class="bnav-label">History</span>
+      </button>
+    </div>
+    
+    <!-- Tengah: Hero Button -->
+    <div class="bottom-nav__hero">
+      <button class="hero-btn" type="button" data-tab="crypto" aria-label="Buka Crypto">
+        <span class="hero-water" aria-hidden="true">
+          <span class="hero-surface"></span>
+          <span class="hero-surface hero-surface--2"></span>
+        </span>
+        <span class="hero-ripple" aria-hidden="true"></span>
+        <span class="hero-ripple hero-ripple--2" aria-hidden="true"></span>
+        <span class="hero-coin" aria-hidden="true">🪙</span>
+      </button>
+      <span class="hero-label">Crypto</span>
+    </div>
+    
+    <!-- Kanan: Note & Hamburger -->
+    <div class="bottom-nav__side bottom-nav__side--right">
+      <button class="bnav-btn" type="button" data-tab="note">
+        <span class="bnav-icon" aria-hidden="true">📝</span>
+        <span class="bnav-label">Note</span>
+      </button>
+      <button class="bnav-btn" type="button" id="menuToggle" aria-expanded="false" aria-controls="bottomSheet">
+        <span class="bnav-icon" aria-hidden="true">☰</span>
+        <span class="bnav-label">Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Bottom Sheet (isi menu dirender dari JS) -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="bottom-sheet" id="bottomSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h2 class="sheet-title" id="sheetTitle">Menu Lainnya</h2>
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
+
+  <footer class="footer">
+    <p>Rates are indicative, not transaction quotes. Tax figures are estimates only. Economic 3 works offline with your last cached data.</p>
+  </footer>
+
+  <noscript><p class="noscript">Economic 3 requires JavaScript to run.</p></noscript>
+
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Economic 3 · Currency & Financial Toolkit",
+  "short_name": "Economic 3",
+  "description": "Real-time currency conversion, crypto tracking, split bills, Indonesian import tax simulation and historical rate trends.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#eef3fb",
+  "theme_color": "#4f46e5",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

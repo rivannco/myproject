@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#e0e7ff" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Coin ring, kept within the maskable safe zone (radius ≤ 205 from centre) -->
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#coin)" stroke-width="18" stroke-opacity="0.35"/>
+  <circle cx="256" cy="256" r="118" fill="url(#coin)" fill-opacity="0.18"/>
+
+  <!-- Wordmark -->
+  <text x="256" y="278" text-anchor="middle" dominant-baseline="middle"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="136" font-weight="800" fill="#ffffff" letter-spacing="-4">E3</text>
+
+  <!-- Exchange arrows accent -->
+  <path d="M150 352 H318 M300 334 L318 352 L300 370" fill="none" stroke="#ffffff" stroke-width="14"
+        stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+</svg>
